@@ -1,5 +1,5 @@
-const CACHE='hangeol-singlefile-r138-20261221';
-const FILES=['./','./index.html','./manifest.webmanifest?v=20261218-r138-pickrepeat','./icon-192.png?v=20261218-r138-pickrepeat','./icon-180.png?v=20261218-r138-pickrepeat','./icon-512.png?v=20261218-r138-pickrepeat','./fonts/GangwonEdu_OTFLightA.woff2?v=20261218-r138-pickrepeat','./fonts/GangwonEdu_OTFBoldA.woff2?v=20261218-r138-pickrepeat'];
+const CACHE='hangeol-singlefile-r140-20261221';
+const FILES=['./','./index.html','./manifest.webmanifest?v=20261218-r140-nomode','./icon-192.png?v=20261218-r140-nomode','./icon-180.png?v=20261218-r140-nomode','./icon-512.png?v=20261218-r140-nomode','./fonts/GangwonEdu_OTFLightA.woff2?v=20261218-r140-nomode','./fonts/GangwonEdu_OTFBoldA.woff2?v=20261218-r140-nomode'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hangeol-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request))) });
